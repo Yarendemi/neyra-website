@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ücretsiz Kılavuzlar — Neyra Danışmanlık</title>
+<meta name="description" content="Çalışan sağlığı ve kurumsal verimlilik üzerine ücretsiz kılavuzlar.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --navy-dark:#091840; --gold:#C9A96E; --gold-light:#DFC08A; --white:#FFFFFF; }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Jost',sans-serif;background:var(--navy-dark);color:var(--white);overflow-x:hidden;}
+  nav{position:sticky;top:0;z-index:100;background:rgba(9,24,64,0.97);backdrop-filter:blur(12px);border-bottom:1px solid rgba(201,169,110,0.1);padding:22px 48px;display:flex;align-items:center;justify-content:space-between;}
+  .nav-logo{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:300;letter-spacing:5px;text-transform:uppercase;color:var(--white);text-decoration:none;opacity:0.8;}
+  .nav-back{font-size:11px;font-weight:300;letter-spacing:4px;text-transform:uppercase;color:var(--gold);text-decoration:none;opacity:0.7;transition:opacity 0.2s;}
+  .nav-back:hover{opacity:1;}
+  .page-header{max-width:880px;margin:0 auto;padding:90px 48px 60px;border-bottom:1px solid rgba(201,169,110,0.1);}
+  .page-label{font-size:10px;font-weight:400;letter-spacing:6px;text-transform:uppercase;color:var(--gold);opacity:0.7;margin-bottom:18px;display:block;}
+  .page-title{font-family:'Cormorant Garamond',serif;font-size:clamp(40px,6vw,68px);font-weight:300;color:var(--white);line-height:1.05;}
+  .posts-wrap{max-width:880px;margin:0 auto;padding:0 48px 120px;}
+  .post-item{display:block;text-decoration:none;padding:48px 0;border-bottom:1px solid rgba(201,169,110,0.08);position:relative;transition:padding-left 0.3s ease;}
+  .post-item::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--gold);transform:scaleY(0);transition:transform 0.3s ease;transform-origin:top;}
+  .post-item:hover{padding-left:20px;}
+  .post-item:hover::before{transform:scaleY(1);}
+  .post-item:hover .post-title{color:var(--gold-light);}
+  .post-meta{font-size:11px;font-weight:300;letter-spacing:4px;text-transform:uppercase;color:var(--gold);opacity:0.55;margin-bottom:14px;display:flex;gap:20px;flex-wrap:wrap;}
+  .post-title{font-family:'Cormorant Garamond',serif;font-size:clamp(22px,3.5vw,36px);font-weight:300;color:var(--white);line-height:1.2;margin-bottom:14px;transition:color 0.3s;}
+  .post-excerpt{font-size:14px;font-weight:300;color:rgba(255,255,255,0.4);line-height:1.8;max-width:600px;}
+  .post-arrow{position:absolute;right:0;top:50%;transform:translateY(-50%);font-size:16px;color:var(--gold);opacity:0.35;transition:all 0.3s;}
+  .post-item:hover .post-arrow{opacity:1;right:-4px;}
+  .empty{padding:80px 0;text-align:center;color:rgba(255,255,255,0.25);font-size:14px;font-weight:300;letter-spacing:1px;}
+  footer{border-top:1px solid rgba(201,169,110,0.1);padding:48px;text-align:center;}
+  .footer-logo{font-family:'Cormorant Garamond',serif;font-size:16px;font-weight:300;letter-spacing:5px;text-transform:uppercase;color:var(--white);opacity:0.45;margin-bottom:10px;}
+  .footer-copy{font-size:11px;color:rgba(255,255,255,0.18);letter-spacing:1px;}
+  @media(max-width:640px){nav{padding:18px 24px;}.page-header,.posts-wrap{padding-left:24px;padding-right:24px;}.post-arrow{display:none;}}
+</style>
+</head>
+<body>
+<nav>
+  <a href="/" class="nav-logo">Neyra Danışmanlık</a>
+  <a href="/" class="nav-back">← Ana Sayfa</a>
+</nav>
+<div class="page-header">
+  <span class="page-label">İçerik</span>
+  <h1 class="page-title">Ücretsiz Kılavuzlar</h1>
+</div>
+<div class="posts-wrap" id="posts-container">
+  <div class="empty">Kılavuzlar yükleniyor...</div>
+</div>
+<footer>
+  <p class="footer-logo">Neyra Danışmanlık</p>
+  <p class="footer-copy">© 2025 Neyra Danışmanlık. Tüm hakları saklıdır.</p>
+</footer>
+<script>
+const REPO = 'GITHUB_KULLANICI_ADI/neyra-website';
+
+async function loadPosts() {
+  const container = document.getElementById('posts-container');
+  try {
+    const res = await fetch(`https://api.github.com/repos/${REPO}/contents/klavuzlar`);
+    if (!res.ok) { container.innerHTML = '<div class="empty">Henüz kılavuz yayınlanmadı.</div>'; return; }
+    const files = await res.json();
+    const mdFiles = Array.isArray(files) ? files.filter(f => f.name.endsWith('.md')) : [];
+    if (mdFiles.length === 0) { container.innerHTML = '<div class="empty">Henüz kılavuz yayınlanmadı.</div>'; return; }
+    const posts = await Promise.all(mdFiles.map(async (file) => {
+      const r = await fetch(file.download_url);
+      const text = await r.text();
+      return parsePost(text, file.name);
+    }));
+    posts.sort((a, b) => new Date(b.rawDate) - new Date(a.rawDate));
+    container.innerHTML = posts.map(p => `
+      <a href="/klavuzlar/${p.slug}/" class="post-item">
+        <div class="post-meta"><span>${p.date}</span><span>${p.category}</span></div>
+        <h2 class="post-title">${p.title}</h2>
+        <p class="post-excerpt">${p.excerpt}</p>
+        <span class="post-arrow">→</span>
+      </a>`).join('');
+  } catch(e) {
+    container.innerHTML = '<div class="empty">Kılavuzlar yüklenemedi.</div>';
+  }
+}
+
+function parsePost(text, filename) {
+  const fm = {};
+  const m = text.match(/^---\n([\s\S]*?)\n---/);
+  if (m) m[1].split('\n').forEach(l => {
+    const i = l.indexOf(':');
+    if (i>0) { const k=l.slice(0,i).trim(); const v=l.slice(i+1).trim().replace(/^"(.*)"$/,'$1'); fm[k]=v; }
+  });
+  return { slug: filename.replace('.md',''), title: fm.title||filename, date: fm.date||'', rawDate: fm.date||'2000-01-01', excerpt: fm.excerpt||'', category: fm.category||'' };
+}
+
+loadPosts();
+</script>
+</body>
+</html>

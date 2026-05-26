@@ -1,0 +1,21 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "images"
+public_folder: "/images"
+
+locale: tr
+
+collections:
+  - name: "klavuzlar"
+    label: "Ücretsiz Kılavuzlar"
+    folder: "klavuzlar"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Başlık", name: "title", widget: "string" }
+      - { label: "Yayın Tarihi", name: "date", widget: "datetime", format: "DD MMMM YYYY", date_format: "DD MMMM YYYY", time_format: false }
+      - { label: "Özet", name: "excerpt", widget: "text", hint: "1-2 cümle, yazı listesinde görünür" }
+      - { label: "Kategori", name: "category", widget: "select", options: ["Call Center", "Otelcilik", "Sigorta", "Genel", "Çalışan Sağlığı", "Verimlilik"] }
+      - { label: "İçerik", name: "body", widget: "markdown" }

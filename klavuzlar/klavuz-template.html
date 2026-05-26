@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title id="page-title">Kılavuz — Neyra Danışmanlık</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<style>
+  :root{--navy-dark:#091840;--gold:#C9A96E;--gold-light:#DFC08A;--white:#FFFFFF;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Jost',sans-serif;background:var(--navy-dark);color:var(--white);overflow-x:hidden;}
+  nav{position:sticky;top:0;z-index:100;background:rgba(9,24,64,0.97);backdrop-filter:blur(12px);border-bottom:1px solid rgba(201,169,110,0.1);padding:22px 48px;display:flex;align-items:center;justify-content:space-between;}
+  .nav-logo{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:300;letter-spacing:5px;text-transform:uppercase;color:var(--white);text-decoration:none;opacity:0.8;}
+  .nav-back{font-size:11px;font-weight:300;letter-spacing:4px;text-transform:uppercase;color:var(--gold);text-decoration:none;opacity:0.7;transition:opacity 0.2s;}
+  .nav-back:hover{opacity:1;}
+  .article-header{max-width:760px;margin:0 auto;padding:90px 48px 56px;}
+  .article-meta{font-size:11px;font-weight:300;letter-spacing:4px;text-transform:uppercase;color:var(--gold);opacity:0.6;margin-bottom:28px;display:flex;gap:20px;flex-wrap:wrap;}
+  .article-title{font-family:'Cormorant Garamond',serif;font-size:clamp(34px,5.5vw,60px);font-weight:300;color:var(--white);line-height:1.1;margin-bottom:28px;}
+  .article-lead{font-size:17px;font-weight:300;color:rgba(255,255,255,0.55);line-height:1.8;border-left:2px solid var(--gold);padding-left:24px;}
+  .article-body{max-width:760px;margin:0 auto;padding:20px 48px 100px;}
+  .article-body h2{font-family:'Cormorant Garamond',serif;font-size:clamp(22px,3vw,32px);font-weight:300;color:var(--white);margin:52px 0 20px;line-height:1.2;}
+  .article-body h3{font-size:18px;font-weight:400;color:var(--gold-light);margin:36px 0 14px;}
+  .article-body p{font-size:15px;font-weight:300;color:rgba(255,255,255,0.65);line-height:1.9;margin-bottom:24px;}
+  .article-body strong{color:rgba(255,255,255,0.9);font-weight:400;}
+  .article-body em{color:var(--gold-light);font-style:italic;}
+  .article-body ul,.article-body ol{padding-left:28px;margin-bottom:24px;}
+  .article-body li{font-size:15px;font-weight:300;color:rgba(255,255,255,0.65);line-height:1.9;margin-bottom:8px;}
+  .article-body hr{border:none;height:1px;background:linear-gradient(90deg,transparent,rgba(201,169,110,0.3),transparent);margin:48px 0;}
+  .article-body blockquote{border-left:2px solid var(--gold);padding:16px 24px;margin:32px 0;background:rgba(201,169,110,0.04);}
+  .article-body blockquote p{color:rgba(255,255,255,0.7);font-style:italic;}
+  .cta-box{background:rgba(201,169,110,0.05);border:1px solid rgba(201,169,110,0.2);padding:48px;margin-top:64px;text-align:center;}
+  .cta-box h3{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:300;color:var(--white);margin-bottom:14px;}
+  .cta-box p{font-size:14px;color:rgba(255,255,255,0.4);margin-bottom:28px;}
+  .cta-btn{display:inline-block;font-size:11px;font-weight:400;letter-spacing:4px;text-transform:uppercase;color:var(--gold);text-decoration:none;padding:14px 40px;border:1px solid rgba(201,169,110,0.35);transition:all 0.3s;}
+  .cta-btn:hover{background:rgba(201,169,110,0.08);border-color:var(--gold);}
+  footer{border-top:1px solid rgba(201,169,110,0.1);padding:48px;text-align:center;}
+  .footer-logo{font-family:'Cormorant Garamond',serif;font-size:16px;font-weight:300;letter-spacing:5px;text-transform:uppercase;color:var(--white);opacity:0.45;margin-bottom:10px;}
+  .footer-copy{font-size:11px;color:rgba(255,255,255,0.18);letter-spacing:1px;}
+  @media(max-width:640px){nav{padding:18px 24px;}.article-header,.article-body{padding-left:24px;padding-right:24px;}}
+</style>
+</head>
+<body>
+<nav>
+  <a href="/" class="nav-logo">Neyra Danışmanlık</a>
+  <a href="/klavuzlar/" class="nav-back">← Tüm Kılavuzlar</a>
+</nav>
+<header class="article-header">
+  <div class="article-meta" id="meta"></div>
+  <h1 class="article-title" id="title">Yükleniyor...</h1>
+  <p class="article-lead" id="excerpt"></p>
+</header>
+<article class="article-body" id="content"></article>
+<footer>
+  <p class="footer-logo">Neyra Danışmanlık</p>
+  <p class="footer-copy">© 2025 Neyra Danışmanlık. Tüm hakları saklıdır.</p>
+</footer>
+<script>
+const REPO = 'GITHUB_KULLANICI_ADI/neyra-website';
+
+async function loadPost() {
+  const slug = location.pathname.replace(/\/klavuzlar\//,'').replace(/\/$/,'');
+  try {
+    const res = await fetch(`https://api.github.com/repos/${REPO}/contents/klavuzlar/${slug}.md`);
+    if (!res.ok) throw new Error();
+    const data = await res.json();
+    const text = atob(data.content.replace(/\n/g,''));
+    const fm = {};
+    const m = text.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
+    let body = text;
+    if (m) {
+      m[1].split('\n').forEach(l => {
+        const i = l.indexOf(':');
+        if (i>0) { fm[l.slice(0,i).trim()] = l.slice(i+1).trim().replace(/^"(.*)"$/,'$1'); }
+      });
+      body = m[2];
+    }
+    document.getElementById('page-title').textContent = (fm.title||slug) + ' — Neyra Danışmanlık';
+    document.getElementById('title').textContent = fm.title||slug;
+    document.getElementById('excerpt').textContent = fm.excerpt||'';
+    document.getElementById('meta').innerHTML = `<span>${fm.date||''}</span><span>${fm.category||''}</span>`;
+    document.getElementById('content').innerHTML = marked.parse(body) + `
+      <div class="cta-box">
+        <h3>Kurumunuz için ücretsiz değerlendirme alın</h3>
+        <p>60-90 dakikalık görüşmede durumunuzu birlikte inceleyelim.</p>
+        <a href="mailto:info@neyradanismanlik.com" class="cta-btn">Ücretsiz Değerlendirme →</a>
+      </div>`;
+  } catch(e) {
+    document.getElementById('title').textContent = 'Kılavuz bulunamadı.';
+  }
+}
+loadPost();
+</script>
+</body>
+</html>

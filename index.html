@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Neyra Danışmanlık</title>
+<script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0f2557;
+    --navy-dark: #091840;
+    --navy-mid: #163070;
+    --gold: #C9A96E;
+    --gold-light: #DFC08A;
+    --gold-pale: #F5ECD8;
+    --white: #FFFFFF;
+    --off-white: #F8F6F2;
+    --text-muted: rgba(255,255,255,0.45);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Jost', sans-serif; background: var(--navy-dark); color: var(--white); overflow-x: hidden; }
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.6;
+  }
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 40px;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    width: 900px; height: 900px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,169,110,0.08) 0%, transparent 65%);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(201,169,110,0.3), transparent);
+  }
+  .corner { position: absolute; width: 80px; height: 80px; opacity: 0.3; }
+  .corner-tl { top: 40px; left: 40px; border-top: 1px solid var(--gold); border-left: 1px solid var(--gold); }
+  .corner-tr { top: 40px; right: 40px; border-top: 1px solid var(--gold); border-right: 1px solid var(--gold); }
+  .corner-bl { bottom: 60px; left: 40px; border-bottom: 1px solid var(--gold); border-left: 1px solid var(--gold); }
+  .corner-br { bottom: 60px; right: 40px; border-bottom: 1px solid var(--gold); border-right: 1px solid var(--gold); }
+  .hero-inner {
+    position: relative; z-index: 1;
+    display: flex; flex-direction: column; align-items: center; text-align: center;
+    animation: fadeUp 1.2s ease forwards; opacity: 0; transform: translateY(24px);
+  }
+  @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+  .logo-wrap { margin-bottom: 44px; }
+  .logo-wrap img { width: 130px; height: 130px; object-fit: contain; }
+  .hero-tagline {
+    font-size: 11px; font-weight: 400; letter-spacing: 6px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 28px; opacity: 0.85;
+  }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(52px, 7vw, 88px); font-weight: 300;
+    color: var(--white); line-height: 1.05; letter-spacing: 2px; margin-bottom: 36px;
+  }
+  .hero-title em { font-style: italic; color: var(--gold-light); font-weight: 300; }
+  .gold-line { width: 60px; height: 1px; background: var(--gold); margin: 0 auto 32px; opacity: 0.6; }
+  .hero-sub {
+    font-size: 15px; font-weight: 300; color: rgba(255,255,255,0.55);
+    line-height: 1.8; max-width: 480px; letter-spacing: 0.5px;
+  }
+  .section { position: relative; z-index: 1; padding: 100px 40px; max-width: 1100px; margin: 0 auto; }
+  .section-label { font-size: 10px; font-weight: 400; letter-spacing: 6px; text-transform: uppercase; color: var(--gold); margin-bottom: 20px; opacity: 0.7; }
+  .section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(36px, 5vw, 56px); font-weight: 300; color: var(--white); line-height: 1.1; margin-bottom: 60px; }
+  .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 2px; }
+  .service-card {
+    background: rgba(255,255,255,0.03); border: 1px solid rgba(201,169,110,0.1);
+    padding: 44px 36px; transition: background 0.4s ease, border-color 0.4s ease;
+    position: relative; overflow: hidden;
+  }
+  .service-card::before {
+    content: ''; position: absolute; top: 0; left: 0; width: 2px; height: 0;
+    background: var(--gold); transition: height 0.4s ease;
+  }
+  .service-card:hover { background: rgba(201,169,110,0.05); border-color: rgba(201,169,110,0.25); }
+  .service-card:hover::before { height: 100%; }
+  .service-num { font-family: 'Cormorant Garamond', serif; font-size: 11px; font-weight: 400; letter-spacing: 4px; color: var(--gold); opacity: 0.5; margin-bottom: 20px; }
+  .service-name { font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 400; color: var(--white); line-height: 1.2; margin-bottom: 16px; }
+  .service-desc { font-size: 13px; font-weight: 300; color: rgba(255,255,255,0.45); line-height: 1.8; }
+  .divider { position: relative; z-index: 1; width: 100%; height: 1px; background: linear-gradient(90deg, transparent, rgba(201,169,110,0.2), transparent); }
+  .manifesto { position: relative; z-index: 1; padding: 100px 40px; text-align: center; background: rgba(201,169,110,0.03); overflow: hidden; }
+  .manifesto::before {
+    content: '"'; position: absolute; top: -40px; left: 50%; transform: translateX(-50%);
+    font-family: 'Cormorant Garamond', serif; font-size: 300px; color: rgba(201,169,110,0.04); line-height: 1; pointer-events: none;
+  }
+  .manifesto-text { position: relative; z-index: 1; font-family: 'Cormorant Garamond', serif; font-size: clamp(22px, 3.5vw, 38px); font-weight: 300; color: var(--white); line-height: 1.5; max-width: 780px; margin: 0 auto 28px; font-style: italic; }
+  .manifesto-text span { color: var(--gold-light); }
+  .manifesto-author { font-size: 11px; letter-spacing: 5px; text-transform: uppercase; color: var(--gold); opacity: 0.6; }
+  .team-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+  @media (max-width: 600px) { .team-grid { grid-template-columns: 1fr; } }
+  .team-card { background: rgba(255,255,255,0.02); border: 1px solid rgba(201,169,110,0.1); padding: 52px 44px; transition: background 0.4s; }
+  .team-card:hover { background: rgba(201,169,110,0.04); }
+  .team-role { font-size: 10px; font-weight: 400; letter-spacing: 5px; text-transform: uppercase; color: var(--gold); opacity: 0.65; margin-bottom: 18px; }
+  .team-name { font-family: 'Cormorant Garamond', serif; font-size: 32px; font-weight: 400; color: var(--white); margin-bottom: 10px; letter-spacing: 0.5px; }
+  .team-title { font-size: 13px; font-weight: 300; color: rgba(255,255,255,0.45); line-height: 1.7; margin-bottom: 28px; }
+  .team-line { width: 36px; height: 1px; background: var(--gold); opacity: 0.4; margin-bottom: 24px; }
+  .team-mail { font-size: 13px; font-weight: 300; color: var(--gold-light); text-decoration: none; letter-spacing: 0.3px; opacity: 0.8; transition: opacity 0.3s; }
+  .team-mail:hover { opacity: 1; }
+
+  /* ─── KLAVUZLAR BUTONU ─── */
+  .klavuzlar-section {
+    position: relative; z-index: 1;
+    padding: 80px 40px;
+    text-align: center;
+    background: rgba(201,169,110,0.02);
+  }
+  .klavuzlar-label { font-size: 10px; font-weight: 400; letter-spacing: 6px; text-transform: uppercase; color: var(--gold); opacity: 0.7; margin-bottom: 20px; display: block; }
+  .klavuzlar-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(28px, 4vw, 44px); font-weight: 300; color: var(--white); margin-bottom: 16px; }
+  .klavuzlar-sub { font-size: 14px; font-weight: 300; color: rgba(255,255,255,0.4); margin-bottom: 36px; max-width: 480px; margin-left: auto; margin-right: auto; line-height: 1.7; }
+  .klavuzlar-btn {
+    display: inline-block; font-size: 11px; font-weight: 400;
+    letter-spacing: 5px; text-transform: uppercase;
+    color: var(--gold); text-decoration: none;
+    padding: 16px 52px; border: 1px solid rgba(201,169,110,0.35);
+    transition: all 0.3s ease;
+  }
+  .klavuzlar-btn:hover { background: rgba(201,169,110,0.08); border-color: rgba(201,169,110,0.65); }
+
+  footer { position: relative; z-index: 1; border-top: 1px solid rgba(201,169,110,0.12); padding: 60px 40px; text-align: center; }
+  .footer-logo { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 300; letter-spacing: 6px; text-transform: uppercase; color: var(--white); margin-bottom: 10px; opacity: 0.7; }
+  .footer-sub { font-size: 11px; letter-spacing: 4px; text-transform: uppercase; color: var(--gold); opacity: 0.45; margin-bottom: 36px; }
+  .footer-mail { display: inline-block; font-size: 15px; font-weight: 300; color: var(--gold-light); text-decoration: none; letter-spacing: 1px; padding: 14px 36px; border: 1px solid rgba(201,169,110,0.25); transition: all 0.3s ease; margin-bottom: 48px; }
+  .footer-mail:hover { background: rgba(201,169,110,0.08); border-color: rgba(201,169,110,0.5); }
+  .footer-copy { font-size: 11px; color: rgba(255,255,255,0.2); letter-spacing: 1px; }
+  .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.8s ease, transform 0.8s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="corner corner-tl"></div>
+  <div class="corner corner-tr"></div>
+  <div class="corner corner-bl"></div>
+  <div class="corner corner-br"></div>
+  <div class="hero-inner">
+    <div class="logo-wrap">
+      <img src="logo.png" alt="Neyra Danışmanlık Logo">
+    </div>
+    <p class="hero-tagline">Çalışan Sağlığı &amp; Kurumsal Verimlilik</p>
+    <h1 class="hero-title">Sağlıklı ekip,<br><em>sürdürülebilir büyüme.</em></h1>
+    <div class="gold-line"></div>
+    <p class="hero-sub">Çalışanlarınızın sağlığını bozmadan verimliliği artırıyoruz — ve bunu ölçüyoruz.</p>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<div class="section reveal">
+  <p class="section-label">Hizmetlerimiz</p>
+  <h2 class="section-title">Ne yapıyoruz?</h2>
+  <div class="services-grid">
+    <div class="service-card">
+      <p class="service-num">01</p>
+      <h3 class="service-name">Kurumsal Teşhis</h3>
+      <p class="service-desc">Psikolojik ölçüm araçlarıyla çalışan bağlılığı, tükenmişlik ve iş yaşam kalitesini bilimsel olarak analiz ediyoruz.</p>
+    </div>
+    <div class="service-card">
+      <p class="service-num">02</p>
+      <h3 class="service-name">YZ Destekli Otomasyon</h3>
+      <p class="service-desc">Kuruma özel yapay zeka entegreli sistemlerle sürekli ölçüm, periyodik raporlama ve sürdürülebilir büyüme takibi sağlıyoruz.</p>
+    </div>
+    <div class="service-card">
+      <p class="service-num">03</p>
+      <h3 class="service-name">Atölye &amp; Eğitim</h3>
+      <p class="service-desc">Sektöre özel atölye programları ve yönetici gelişim süreçleriyle ekipleri güçlendiriyoruz.</p>
+    </div>
+    <div class="service-card">
+      <p class="service-num">04</p>
+      <h3 class="service-name">Abonelik Danışmanlık</h3>
+      <p class="service-desc">3 ila 12 aylık abonelik modeliyle sürekli takip, aylık dijital raporlama ve çeyreklik yerinde değerlendirme sunuyoruz.</p>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<div class="manifesto reveal">
+  <p class="manifesto-text">"Bir kurumun sürdürülebilirliği karbon ayak izinde değil,<br><span>insan izindedir.</span>"</p>
+  <p class="manifesto-author">Neyra Danışmanlık</p>
+</div>
+
+<div class="divider"></div>
+
+<div class="section reveal">
+  <p class="section-label">Ekibimiz</p>
+  <h2 class="section-title">Kimiz?</h2>
+  <div class="team-grid">
+    <div class="team-card">
+      <p class="team-role">Kurucu Ortak</p>
+      <h3 class="team-name">Yaren Demirayak</h3>
+      <p class="team-title">Makine Mühendisi. Süreç analizi, verimlilik metrikleri ve kurumsal otomasyon sistemlerinden sorumludur.</p>
+      <div class="team-line"></div>
+      <a href="mailto:yaren@neyradanismanlik.com" class="team-mail">yaren@neyradanismanlik.com</a>
+    </div>
+    <div class="team-card">
+      <p class="team-role">Kurucu Ortak</p>
+      <h3 class="team-name">Burcu Füngür</h3>
+      <p class="team-title">Kurumsal Psikolog. Psikolojik değerlendirme, atölye tasarımı ve çalışan gelişim programlarından sorumludur.</p>
+      <div class="team-line"></div>
+      <a href="mailto:burcu@neyradanismanlik.com" class="team-mail">burcu@neyradanismanlik.com</a>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ÜCRETSİZ KLAVUZLAR BUTONU -->
+<div class="klavuzlar-section reveal">
+  <span class="klavuzlar-label">İçerik</span>
+  <h2 class="klavuzlar-title">Ücretsiz Kılavuzlar</h2>
+  <p class="klavuzlar-sub">Çalışan sağlığı, verimlilik ve kurumsal dönüşüm üzerine hazırladığımız ücretsiz kılavuzlar.</p>
+  <a href="/klavuzlar/" class="klavuzlar-btn">Kılavuzları İncele</a>
+</div>
+
+<div class="divider"></div>
+
+<footer class="reveal">
+  <p class="footer-logo">Neyra Danışmanlık</p>
+  <p class="footer-sub">İzmir, Türkiye</p>
+  <br>
+  <a href="mailto:info@neyradanismanlik.com" class="footer-mail">info@neyradanismanlik.com</a>
+  <br>
+  <p class="footer-copy">© 2025 Neyra Danışmanlık. Tüm hakları saklıdır.</p>
+</footer>
+
+<script>
+  // Netlify Identity yönlendirmesi
+  if (window.netlifyIdentity) {
+    window.netlifyIdentity.on("init", user => {
+      if (!user) {
+        window.netlifyIdentity.on("login", () => {
+          document.location.href = "/admin/";
+        });
+      }
+    });
+  }
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(el => {
+      if (el.isIntersecting) { el.target.classList.add('visible'); observer.unobserve(el.target); }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
